@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULM Simulator</title>
+<meta name="description" content="A text game about four years at ULM. Go to class or don't, make friends, survive finals, and try to graduate.">
+<link rel="canonical" href="https://poshakpathak.com/ulm-simulator/">
+<meta name="author" content="Poshak Pathak">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ULM Simulator">
+<meta property="og:description" content="Four years in Monroe, Louisiana. Try to graduate.">
+<meta property="og:url" content="https://poshakpathak.com/ulm-simulator/">
+<meta name="theme-color" content="#5a0f1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b1224'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23f0b429' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{
+  --maroon:#6b1224;--maroon-d:#3d0914;--maroon-l:#8a1c33;--gold:#f0b429;--gold-d:#b57e0a;
+  --paper:#fbf5e6;--ink:#2a1a14;--mute:#7a6558;--line:#e6dbc2;--up:#1f7a4a;--down:#b3261e;
+  --serif:"Fraunces",Georgia,serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--ink);
+  background:radial-gradient(1200px 600px at 50% -10%,var(--maroon-l),transparent 70%),var(--maroon-d);
+  background-attachment:fixed}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 2px 16px}
+.mark{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--gold);letter-spacing:-.01em;text-decoration:none}
+.mark span{color:#fff;font-weight:500;font-style:italic}
+header a.back{color:#e9c9cf;font-size:13px;text-decoration:none}
+header a.back:hover{color:#fff}
+
+.term{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.pill{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#f6dfe3;border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:99px}
+.pill.gold{background:var(--gold);border-color:var(--gold);color:var(--maroon-d)}
+.who{margin-left:auto;color:#e9c9cf;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px;color:#fff;min-width:0}
+.sl{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#e9c9cf}
+.sl b{color:#fff;font-weight:600;text-transform:none;letter-spacing:0}
+.num{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.15;margin-top:3px;color:var(--gold)}
+.num.neg{color:#ff9d94}
+.meter{height:7px;border-radius:9px;background:rgba(255,255,255,.16);margin-top:9px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:#fff;transition:width .45s ease}
+.meter.gold i{background:var(--gold)}
+.meter.low i{background:#ff8f85}
+
+.card{background:var(--paper);border-radius:18px;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.meter i{transition:none}}
+.kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--maroon-l)}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:40px;line-height:1.05;color:var(--maroon)}
+h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+h3{font-size:18px;margin-top:22px}
+.card p{font-size:16.5px;line-height:1.6;margin:10px 0}
+.res{font-size:18px!important}
+.pre{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:0 0 18px;color:var(--mute)}
+.pre p{margin:0 0 6px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px}
+.chip.up{color:var(--up);background:#dff1e6}
+.chip.down{color:var(--down);background:#f8e0dd}
+
+.opts{display:grid;gap:9px;margin-top:18px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;font-weight:500;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .12s,transform .12s,background .12s}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--maroon);outline:none;transform:translateX(2px)}
+.opt:disabled{opacity:.5;cursor:not-allowed}
+.opt .k{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:var(--paper);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mute)}
+.opt small{display:block;font-size:12.5px;font-weight:400;color:var(--mute);margin-top:2px}
+.opt.go{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.opt.go .k{background:rgba(255,255,255,.14);border-color:transparent;color:var(--gold)}
+.opt.go small{color:#e9c9cf}
+.opt.go:hover{background:var(--maroon-l)}
+
+.hero{text-align:left;padding:40px 30px 28px}
+.hero h1{font-size:56px}
+.fl{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.fl input{display:block;width:100%;margin-top:8px;font:inherit;font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink);padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.fl input:focus{outline:none;border-color:var(--maroon)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{position:relative;cursor:pointer}
+.tile input{position:absolute;opacity:0}
+.tile span{display:block;height:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-size:15px;font-weight:600}
+.tile small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.4}
+.tile input:checked+span{border-color:var(--maroon);background:#fff7f0;box-shadow:inset 0 0 0 1px var(--maroon)}
+.tile input:focus-visible+span{outline:2px solid var(--gold)}
+
+.grades{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:16px}
+.grades td{padding:9px 2px;border-bottom:1px solid var(--line)}
+.grades td:last-child{text-align:right;font-family:var(--serif);font-weight:700;font-size:19px}
+.gA{color:var(--up)}.gD,.gF{color:var(--down)}
+.grades .tot td{border-bottom:0;padding:8px 2px 0;font-weight:600}
+.warn{background:#f8e0dd;color:var(--down);border-radius:10px;padding:10px 12px;font-size:15px!important}
+
+.journal{margin-top:14px;color:#f1dade}
+.journal summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:6px 2px}
+.journal ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.journal li{font-size:14px;line-height:1.5;background:rgba(255,255,255,.06);border-radius:10px;padding:9px 12px}
+.journal li span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+
+.diploma{border:6px double var(--gold-d);padding:30px 28px 24px}
+.who2{color:var(--mute);font-size:15px!important;margin-top:6px!important}
+.final{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
+.final div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.final span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.final b{font-family:var(--serif);font-size:22px;color:var(--maroon)}
+.sup{font-family:var(--serif);font-style:italic;font-size:19px!important;color:var(--maroon)}
+.mem{margin:8px 0 0;padding-left:20px}
+.mem li{font-size:15.5px;line-height:1.55;margin:4px 0}
+
+footer{margin-top:22px;text-align:center;font-size:12.5px;line-height:1.6;color:#d6aab2}
+footer a{color:#f1dade}
+
+@media(max-width:640px){
+  .wrap{padding:12px 12px 32px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:6px}
+  .stat{padding:8px 9px}
+  .num{font-size:19px}
+  .who{width:100%;margin-left:0}
+  .card{padding:20px 18px 18px;border-radius:16px}
+  .hero{padding:28px 20px 20px}.hero h1{font-size:42px}
+  h1{font-size:32px}h2{font-size:22px}
+  .grid,.opts.two{grid-template-columns:1fr}
+  .final{grid-template-columns:1fr 1fr}
+  .diploma{padding:22px 18px 18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="./">ULM <span>Simulator</span></a>
+    <a class="back" href="/">poshakpathak.com</a>
+  </header>
+  <main id="app"></main>
+  <noscript><section class="card"><p>This game needs JavaScript to run.</p></section></noscript>
+  <footer>A fan-made game by <a href="/">Poshak Pathak</a>. Not affiliated with or endorsed by the University of Louisiana Monroe.<br>Your progress is saved in this browser.</footer>
+</div>
+<script src="events.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
