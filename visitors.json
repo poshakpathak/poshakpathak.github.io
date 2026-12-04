@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T07:56:33.895Z",
- "total": 104,
+ "updated": "2026-12-04T08:08:39.972Z",
+ "total": 110,
  "countries": [
   [
    "US",
    "United States",
-   88
+   94
   ],
   [
    "CA",
@@ -51,11 +51,15 @@
  "us": [
   [
    "Texas",
-   34
+   35
   ],
   [
    "Georgia",
-   24
+   25
+  ],
+  [
+   "New York",
+   7
   ],
   [
    "Louisiana",
@@ -64,10 +68,6 @@
   [
    "North Carolina",
    5
-  ],
-  [
-   "New York",
-   4
   ],
   [
    "California",
